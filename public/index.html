@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Down Under Plumbing Services Inc | Los Gatos, CA</title>
+  <meta
+    name="description"
+    content="Licensed local plumber in Los Gatos, CA. Fast service for leaks, drains, water heaters, toilets, and more. Call (408) 377-7977 for a free estimate."
+  />
+
+  <style>
+    :root{
+      --bg0:#070b14;
+      --bg1:#0b1220;
+      --panel:#0f1a33;
+      --panel2:#0c1730;
+      --text:#e8eefc;
+      --muted:#9fb0d0;
+      --line:rgba(255,255,255,.10);
+      --soft:rgba(255,255,255,.06);
+      --shadow:0 18px 60px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1120px;
+      --accent:#4da3ff;
+      --accent2:#22c55e;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% -10%, rgba(77,163,255,.22), transparent 60%),
+        radial-gradient(900px 600px at 110% 10%, rgba(34,197,94,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg0), #040612);
+      line-height:1.45;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:var(--max);margin:0 auto;padding:0 18px}
+    .muted{color:var(--muted)}
+    .small{font-size:12px;color:var(--muted)}
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.10);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    /* ===== earlier look navbar ===== */
+    .topbar{
+      position:sticky;top:0;z-index:50;
+      background:rgba(5,8,20,.65);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .topbar .row{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:14px;padding:12px 0;
+    }
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background:linear-gradient(135deg, rgba(77,163,255,1), rgba(34,197,94,1));
+      box-shadow:0 10px 30px rgba(77,163,255,.25);
+      display:grid;place-items:center;
+    }
+    .nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+    .nav a.link{color:var(--muted);font-weight:700;font-size:14px}
+    .nav a.link:hover{color:var(--text)}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:var(--text);font-weight:900;
+      transition:transform .06s ease, background .2s ease, border .2s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary{
+      background:linear-gradient(135deg, var(--accent), var(--accent2));
+      border:0;
+    }
+    .btn.ghost{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.14);
+    }
+
+    /* ===== earlier look hero ===== */
+    .hero{padding:54px 0 22px}
+    .grid{display:grid;grid-template-columns:1.12fr .88fr;gap:18px}
+    @media(max-width:900px){.grid{grid-template-columns:1fr}}
+
+    .heroLeft{padding:24px}
+    .heroLeft .chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.04);
+      padding:6px 10px;border-radius:999px;
+      font-weight:800;font-size:12px;color:var(--muted);
+    }
+    .heroLeft h1{
+      font-size:clamp(28px,4vw,44px);
+      margin:0 0 10px;
+      letter-spacing:-.3px;
+    }
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+    .mini{
+      display:grid;grid-template-columns:repeat(3,1fr);
+      gap:10px;margin-top:14px
+    }
+    @media(max-width:900px){.mini{grid-template-columns:1fr}}
+    .pill{
+      padding:10px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.10);
+      background:rgba(0,0,0,.18);
+      color:var(--muted);
+    }
+    .pill strong{color:var(--text)}
+
+    .heroRight{padding:18px}
+    .quoteHead h2{margin:0 0 4px}
+    .quoteHead p{margin:0 0 12px;color:var(--muted)}
+
+    /* form */
+    form input, form select, form textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background:rgba(0,0,0,.35);
+      color:var(--text);
+      outline:none;
+    }
+    form input::placeholder, form textarea::placeholder{color:rgba(159,176,208,.8)}
+    form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:520px){form .two{grid-template-columns:1fr}}
+    form button{margin-top:10px;width:100%}
+
+    /* ===== bottom (new site vibe) ===== */
+    section{padding:26px 0}
+    .sectionTitle{
+      display:flex;align-items:end;justify-content:space-between;
+      gap:12px;flex-wrap:wrap;margin:6px 0 12px;
+    }
+    .sectionTitle h2{margin:0}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:6px 10px;border-radius:999px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-weight:800;font-size:12px;
+    }
+
+    .kpiRow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    @media(max-width:900px){.kpiRow{grid-template-columns:1fr 1fr}}
+    @media(max-width:520px){.kpiRow{grid-template-columns:1fr}}
+    .kpi{padding:14px}
+    .kpi .big{font-weight:950;font-size:20px;margin-bottom:6px}
+
+    .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    @media(max-width:900px){.grid3{grid-template-columns:1fr}}
+    .svc{padding:14px}
+    .svc strong{display:block;margin-bottom:6px}
+    .svc p{margin:0;color:var(--muted)}
+
+    .twoCol{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:900px){.twoCol{grid-template-columns:1fr}}
+    .list{margin:0;padding-left:18px;color:var(--muted)}
+    .list li{margin:6px 0}
+
+    footer{
+      padding:28px 0;
+      color:var(--muted);
+      border-top:1px solid rgba(255,255,255,.08);
+    }
+    .footGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+    @media(max-width:900px){.footGrid{grid-template-columns:1fr}}
+    .footLinks{display:flex;gap:12px;flex-wrap:wrap}
+    .footLinks a{color:var(--muted);font-weight:800}
+    .footLinks a:hover{color:var(--text)}
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="topbar">
+    <div class="wrap row">
+      <div class="brand">
+        <div class="logo">🔧</div>
+        <div>
+          <div>Down Under Plumbing Services Inc</div>
+          <div class="small">Los Gatos • Campbell • Saratoga • San Jose • Cupertino</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a class="link" href="#services">Services</a>
+        <a class="link" href="#areas">Service Areas</a>
+        <a class="link" href="#reviews">Reviews</a>
+        <a class="btn ghost" href="#quote">Get a Quote</a>
+        <a class="btn primary" href="tel:+14083777977">Call (408) 377-7977</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO (matches your earlier screenshot) -->
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="card heroLeft">
+        <div class="chips">
+          <span class="chip">✅ Licensed & insured</span>
+          <span class="chip">⭐ 5.0 rating</span>
+          <span class="chip">🕒 Same-day availability</span>
+        </div>
+
+        <h1>Fast, clean plumbing work — done right the first time.</h1>
+        <p class="muted">
+          From leaks and clogs to water heaters and fixture installs, we deliver
+          reliable, professional service in Los Gatos and nearby areas.
+        </p>
+
+        <div class="actions">
+          <a class="btn primary" href="tel:+14083777977">Call Now</a>
+          <a class="btn" href="#quote">Request a Free Estimate</a>
+          <a class="btn" href="#services">See Services</a>
+        </div>
+
+        <div class="mini">
+          <div class="pill">
+            <strong>Upfront pricing</strong><br />
+            Clear estimates before work begins.
+          </div>
+          <div class="pill">
+            <strong>Respectful & tidy</strong><br />
+            Shoe covers, clean finish, no mess.
+          </div>
+          <div class="pill">
+            <strong>Local & responsive</strong><br />
+            Quick scheduling and communication.
+          </div>
+        </div>
+      </div>
+
+      <!-- QUOTE -->
+      <aside class="card heroRight" id="quote">
+        <div class="quoteHead">
+          <h2>Request a Quote</h2>
+          <p>Tell us what’s going on. We’ll reach out ASAP.</p>
+        </div>
+
+        <form id="quoteForm" action="https://formspree.io/f/mnjbzwbp" method="POST">
+          <div class="two">
+            <input required name="name" placeholder="Full name" />
+            <input required name="phone" placeholder="Phone number" />
+          </div>
+
+          <input name="address" placeholder="Service address (optional)" />
+
+          <select name="service" required>
+            <option value="">Service needed</option>
+            <option>Drain cleaning / clog</option>
+            <option>Leak repair</option>
+            <option>Water heater</option>
+            <option>Toilet repair / install</option>
+            <option>Garbage disposal</option>
+            <option>Sewer / main line</option>
+            <option>Faucet / fixture</option>
+            <option>Other</option>
+          </select>
+
+          <textarea
+            name="details"
+            rows="4"
+            placeholder="Describe the issue (when it started, urgency, etc.)"
+          ></textarea>
+
+          <input type="hidden" name="_subject" value="New Plumbing Quote Request" />
+          <input type="hidden" name="_template" value="table" />
+
+          <button class="btn primary" type="submit">Send Request</button>
+
+          <div style="margin-top:10px; padding:12px; border-radius:14px; border:1px solid var(--line); background:rgba(0,0,0,.18);">
+            <strong>Emergency?</strong>
+            <div class="small" style="margin-top:6px;">
+              If there’s active water damage, call now for fastest response.
+            </div>
+            <div style="margin-top:10px;">
+              <a class="btn" style="width:100%;" href="tel:+14083777977">Call (408) 377-7977</a>
+            </div>
+          </div>
+
+          <p class="small" style="margin-top:10px;">
+            By submitting, you agree we may contact you about your request.
+          </p>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- (Bottom of new site - kept) -->
+  <section>
+    <div class="wrap">
+      <div class="kpiRow">
+        <div class="card kpi">
+          <div class="big">Same-day</div>
+          <div class="muted">Scheduling when available</div>
+        </div>
+        <div class="card kpi">
+          <div class="big">Upfront</div>
+          <div class="muted">Clear estimates</div>
+        </div>
+        <div class="card kpi">
+          <div class="big">Clean</div>
+          <div class="muted">Respectful service</div>
+        </div>
+        <div class="card kpi">
+          <div class="big">Local</div>
+          <div class="muted">South Bay coverage</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Plumbing Services</h2>
+        <span class="badge">✔ Residential • ✔ Quick response • ✔ Clean work</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card svc">
+          <strong>Drain Cleaning</strong>
+          <p>Kitchen, bathroom, main line clogs and slow drains.</p>
+        </div>
+        <div class="card svc">
+          <strong>Leak Repair</strong>
+          <p>Faucets, pipes, valves, toilets, and mystery leaks.</p>
+        </div>
+        <div class="card svc">
+          <strong>Water Heaters</strong>
+          <p>Repair, replace, install — tank and tankless.</p>
+        </div>
+        <div class="card svc">
+          <strong>Toilets & Disposals</strong>
+          <p>Installs, repairs, backups, and replacement.</p>
+        </div>
+        <div class="card svc">
+          <strong>Sewer / Main Lines</strong>
+          <p>Diagnostics and solutions for tough blockages.</p>
+        </div>
+        <div class="card svc">
+          <strong>Fixtures & Faucets</strong>
+          <p>New installs and upgrades for kitchen/bath.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn primary" href="tel:+14083777977">Call for an Estimate</a>
+        <a class="btn" href="#quote">Request a Quote</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap twoCol">
+      <div class="card" style="padding:16px;">
+        <h2 style="margin:0 0 10px;">Service Areas</h2>
+        <ul class="list">
+          <li>Los Gatos</li>
+          <li>Campbell</li>
+          <li>Saratoga</li>
+          <li>San Jose</li>
+          <li>Cupertino</li>
+          <li>Los Altos (optional)</li>
+          <li>Sunnyvale (optional)</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <a class="btn" href="#quote">Request a Quote</a>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <h2 style="margin:0 0 10px;">Why Customers Choose Us</h2>
+        <ul class="list">
+          <li>Clear communication + clean workmanship</li>
+          <li>Upfront estimates before work begins</li>
+          <li>Local service with fast scheduling</li>
+          <li>Respectful in-home practices</li>
+        </ul>
+        <div style="margin-top:12px;">
+          <a class="btn primary" href="tel:+14083777977">Call Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sectionTitle">
+        <h2>Reviews</h2>
+        <span class="badge">⭐ 5.0 • Based on Google reviews</span>
+      </div>
+
+      <div class="grid3">
+        <div class="card svc">
+          <strong>“Quick, professional, and clean.”</strong>
+          <p>Showed up on time, explained everything, and fixed the issue fast.</p>
+          <div class="small" style="margin-top:8px;">— Local homeowner</div>
+        </div>
+        <div class="card svc">
+          <strong>“Great communication.”</strong>
+          <p>Easy scheduling and clear pricing before the work started.</p>
+          <div class="small" style="margin-top:8px;">— Los Gatos</div>
+        </div>
+        <div class="card svc">
+          <strong>“Would hire again.”</strong>
+          <p>Clean finish, no mess, and everything works perfectly.</p>
+          <div class="small" style="margin-top:8px;">— South Bay</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap footGrid">
+      <div>
+        <div style="font-weight:950; color:var(--text);">Down Under Plumbing Services Inc</div>
+        <div class="small" style="margin-top:6px;">Licensed local plumber • Los Gatos, CA</div>
+        <div style="margin-top:12px;">
+          <a class="btn primary" href="tel:+14083777977">Call (408) 377-7977</a>
+        </div>
+        <div class="small" style="margin-top:12px;">© <span id="year"></span> Down Under Plumbing Services Inc</div>
+      </div>
+
+      <div>
+        <div style="font-weight:900; color:var(--text); margin-bottom:8px;">Quick links</div>
+        <div class="footLinks">
+          <a href="#services">Services</a>
+          <a href="#areas">Service areas</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#quote">Request a quote</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const y = document.getElementById("year");
+    if (y) y.textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
